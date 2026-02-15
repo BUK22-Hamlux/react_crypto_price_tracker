@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+@theme{
+    --animate-blink: blink 1.5s infinite;
+
+    @keyframes spin {
+        0% {transform: rotate(0deg) }
+        100% { transform: rotate(360deg)}
+    }
+}
+@layer base{
+    body{
+        @apply bg-slate-900 text-white m-0 px-5 py-10 
+    }
+}
+.coin-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
