@@ -1,19 +1,27 @@
-import Header from "./components/Header";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { AppProvider } from './context/AppContext';
+import Navbar from './components/Navbar';
+import GlobalBar from './components/GlobalBar';
+import MarketPage from './pages/MarketPage';
+import CoinDetailPage from './pages/CoinDetailPage';
+import WatchlistPage from './pages/WatchlistPage';
+import PortfolioPage from './pages/PortfolioPage';
 
-import React, { useState } from "react";
-import SearchBar from "./components/SearchBar";
-import CoinGrid from "./components/CoinGrid";
-
-function App() {
-  const [currency, setCurrency] = useState("usd");
-  const [searchCoin, setSearchCoin] = useState("");
+export default function App() {
   return (
-    <>
-      <Header currency={currency} setCurrency={setCurrency} />
-      <SearchBar searchCoin={searchCoin} setSearchCoin={setSearchCoin} />
-      <CoinGrid currency={currency} searchCoin={searchCoin} />
-    </>
+    <AppProvider>
+      <BrowserRouter>
+        <GlobalBar />
+        <Navbar />
+        <div className="app-body">
+          <Routes>
+            <Route path="/"           element={<MarketPage />} />
+            <Route path="/coin/:id"   element={<CoinDetailPage />} />
+            <Route path="/watchlist"  element={<WatchlistPage />} />
+            <Route path="/portfolio"  element={<PortfolioPage />} />
+          </Routes>
+        </div>
+      </BrowserRouter>
+    </AppProvider>
   );
 }
-
-export default App;
