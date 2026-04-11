@@ -1,4 +1,11 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
+import { fetchMarkets } from "../services/cryptoApi";
 
 const AppContext = createContext(null);
 
@@ -13,6 +20,35 @@ export function AppProvider({ children }) {
   const [portfolio, setPortfolio] = useState(() =>
     JSON.parse(localStorage.getItem("ct_portfolio") || "{}"),
   );
+
+  // ── Shared market data — fetched ONCE, used everywhere ──────────────────
+  const [coins, setCoins] = useState([]);
+  const [coinsLoading, setCoinsLoading] = useState(true);
+  const [coinsError, setCoinsError] = useState(null);
+
+  const loadCoins = useCallback(async () => {
+    setCoinsLoading(true);
+    setCoinsError(null);
+    try {
+      const data = await fetchMarkets(currency, 250);
+      setCoins(data);
+    } catch (e) {
+      setCoinsError(e.message);
+    } finally {
+      setCoinsLoading(false);
+    }
+  }, [currency]);
+
+  // Fetch when currency changes
+  useEffect(() => {
+    loadCoins();
+  }, [loadCoins]);
+
+  // Auto-refresh every 60s
+  useEffect(() => {
+    const timer = setInterval(loadCoins, 60000);
+    return () => clearInterval(timer);
+  }, [loadCoins]);
 
   useEffect(() => {
     localStorage.setItem("ct_theme", theme);
@@ -57,6 +93,10 @@ export function AppProvider({ children }) {
         toggleWatchlist,
         portfolio,
         updatePortfolio,
+        coins,
+        coinsLoading,
+        coinsError,
+        refreshCoins: loadCoins,
       }}
     >
       {children}

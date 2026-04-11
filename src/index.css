@@ -560,7 +560,9 @@ img {
   padding: 0.75rem 1rem;
   align-items: center;
   border-bottom: 1px solid var(--border);
-  transition: background 0.15s;
+  transition:
+    background 0.15s,
+    transform 0.15s;
   white-space: nowrap;
   width: max-content;
   min-width: 100%;
@@ -570,6 +572,7 @@ img {
 }
 .coin-row:hover {
   background: var(--surface2);
+  transform: translateX(2px);
 }
 
 .cr-rank {
@@ -604,10 +607,11 @@ img {
   display: block;
   font-size: 0.875rem;
   font-weight: 700;
+  word-wrap: break-word;
   color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 .cr-symbol {
   display: block;
@@ -982,6 +986,7 @@ img {
   font-weight: 800;
   color: var(--text);
   font-family: var(--font-display);
+  
 }
 .stat-sub {
   font-size: 0.72rem;
@@ -1085,6 +1090,7 @@ img {
   font-weight: 800;
   color: var(--text);
   font-family: var(--font-display);
+  word-break: break-all;
 }
 
 .portfolio-layout {

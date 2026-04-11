@@ -1,8 +1,8 @@
 const BASE = "https://api.coingecko.com/api/v3";
 
-export async function fetchMarkets(currency = "usd", page = 1, perPage = 50) {
+export async function fetchMarkets(currency = "usd", perPage = 50) {
   const res = await fetch(
-    `${BASE}/coins/markets?vs_currency=${currency}&order=market_cap_desc&per_page=${perPage}&page=${page}&sparkline=true&price_change_percentage=1h,24h,7d`,
+    `${BASE}/coins/markets?vs_currency=${currency}&order=market_cap_desc&per_page=${perPage}&sparkline=true&price_change_percentage=1h,24h,7d`,
   );
   if (!res.ok) throw new Error("Failed to fetch markets");
   return res.json();
